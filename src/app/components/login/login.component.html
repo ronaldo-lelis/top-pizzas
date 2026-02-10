@@ -1,0 +1,26 @@
+<div class="d-flex align-items-center justify-content-center">
+  <form class="d-flex flex-column align-items-center gap-3 p-4 border rounded shadow" [formGroup]="form" style="max-width: 400px; width: 100%;">
+    <img src="assets/images/avatar-04.png" alt="Avatar" width="72" height="72">
+    <h1 class="h3 mb-0">Login</h1>
+
+    <div class="w-100">
+      <label for="inputEmail" class="form-label">Endereço de email</label>
+      <input formControlName="email" type="email" id="inputEmail" class="form-control" placeholder="Seu email" required autofocus>
+    </div>
+
+    <div class="w-100">
+      <label for="inputPassword" class="form-label">Senha</label>
+      <input formControlName="password" type="password" id="inputPassword" class="form-control" placeholder="Senha" required>
+    </div>
+
+    <div class="form-check w-100">
+      <input class="form-check-input" type="checkbox" id="rememberMe">
+      <label class="form-check-label" for="rememberMe">
+        Lembrar de mim
+      </label>
+    </div>
+    <button class="btn btn-primary w-100" [disabled]="!form.valid" (click)="login()">Login</button>
+    <p *ngIf='mensagem != ""' class="alert alert-primary mt-2">{{ mensagem }}</p>
+    <p class="text-muted mb-0">&copy; LelisCorporation 2025</p>
+  </form>
+</div>

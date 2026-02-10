@@ -1,0 +1,36 @@
+<h1 mat-dialog-title>Criar Pizza</h1>
+<div class="modal-create" mat-dialog-content [formGroup]="form">
+  <p>Cadastre sua pizza</p>
+  <mat-form-field appearance="outline">
+    <mat-label>Nome:</mat-label>
+    <input formControlName="nome" matInput placeholder="Digite o nome da pizza">
+  </mat-form-field>
+  <div class="file-upload-container">
+    <label>Imagem:</label>
+    <input type="file" (change)="onFileSelected($event)" #fileInput>
+    <img *ngIf="selectedFile" [src]="selectedFile.src" alt="Imagem a ser enviada">
+    <p *ngIf="uploadProgress > 0 && uploadProgress < 100">{{uploadProgress}}%</p>
+    <p *ngIf="uploadSuccess">Upload concluído!</p>
+    <p *ngIf="uploadError">{{uploadError}}</p>
+  </div>
+  <mat-form-field appearance="outline">
+    <mat-label>Tipo:</mat-label>
+    <input formControlName="tipo" matInput placeholder="Digite o tipo (salgada ou doce)">
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Descrição:</mat-label>
+    <input formControlName="descricao" matInput placeholder="Digite a descrição">
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Tamanho:</mat-label>
+    <input formControlName="tamanho" matInput placeholder="Digite o tamanho (grande, média, pequena)">
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Preço:</mat-label>
+    <input formControlName="preco" matInput placeholder="Digite o valor">
+  </mat-form-field>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="onNoClick()">Cancelar</button>
+  <button mat-button (click)="uploadFile()" cdkFocusInitial> {{ getTextButton() }} </button>
+</div>

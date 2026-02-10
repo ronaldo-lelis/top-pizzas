@@ -1,0 +1,12 @@
+.modal-create {
+    display: flex;
+    flex-direction: column;
+    gap: 10;
+}
+.file-upload-container {
+    margin-bottom: 10px;
+    img {
+        width: 120px;
+        height: 120px;
+    }
+}

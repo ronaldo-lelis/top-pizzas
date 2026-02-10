@@ -1,0 +1,12 @@
+<nav class="navbar">
+  <div class="logo">TOP Pizzaria</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contato">Contato</a></li>
+    <li><a href="#localizacao">Localização</a></li>
+    <li *ngIf="!admin && !user" (click)="openLogin()">Login</li>
+    <li *ngIf="admin" (click)="dashboard()">Dashboard</li>
+    <li *ngIf="admin" (click)="createUser()">Adicionar usuário</li>
+  </ul>
+</nav>

@@ -1,0 +1,52 @@
+<app-slideshow></app-slideshow>
+
+<section id="home" class="section text-center py-5">
+  <div class="container">
+    <h1 class="display-4">Bem-vindo à TOP Pizzas</h1>
+    <p class="lead">As melhores pizzas da cidade!</p>
+  </div>
+</section>
+
+<section id="menu" class="py-5">
+  <div class="container">
+    <!-- Cabeçalho do Menu -->
+    <div class="menu-header">
+      <h2>OUR MENU PRICING</h2>
+      <p class="mb-0">For far away, behind the word mountains, far from the countries vokalia and consonanta, there live the blind texts.</p>
+    </div>
+
+    <!-- Grid de Pizzas -->
+    <div class="row">
+      <!-- Coluna 1 (4 pizzas) -->
+      <div class="col-md-6" *ngFor="let item of pizzaList">
+        <!-- Pizza 1 -->
+        <div class="pizza-item">
+          <img [src]="'data:image/png;base64,' + item.image" alt="{{ item.nome }}" class="pizza-img">
+          <div class="pizza-content">
+            <div class="pizza-title">
+              <h3 class="pizza-name"> {{ item.nome }} </h3>
+              <span class="dotted-line"></span>
+              <span class="pizza-price">${{ item.preco }}</span>
+            </div>
+            <p class="pizza-desc"> {{ item.descricao }} </p>
+          </div>
+        </div>
+      </div>      
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="section py-5 text-center">
+  <div class="container">
+    <h2>Contato</h2>
+    <p>Faça seu pedido pelo WhatsApp: 12 98888-8888</p>
+  </div>
+</section>
+
+<section id="localizacao" class="section py-5 text-center">
+  <div class="container">
+    <h2>Localização</h2>
+    <p>Estamos localizados no centro da cidade, venha nos visitar!</p>
+    <p>Avenida do Povo, 12345 - Centro - São José dos Campos-SP</p>
+  </div>
+</section>
